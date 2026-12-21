@@ -3,8 +3,15 @@
 建议导入名为 `io_scatter`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-writev(input, options) -> Result
-scatter_diagnostic(error) -> Diagnostic
+writev(chunks, dst, pos&) -> i64
+readv(src, pos&, outputs) -> i64
+writev_partial(chunks, cursor&, dst, pos&) -> i64
+readv_partial(src, pos&, outputs) -> i64
+total_len(chunks) -> i64
+remaining_len(chunks, cursor) -> i64
+advance(chunks, cursor&, n) -> i64
+sendv(fd, chunks, cursor&) -> i64
+scatter_diagnostic(rc) -> const u8[:]
 ```
 
 | 契约 | 含义 |

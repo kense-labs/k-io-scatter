@@ -2,6 +2,11 @@
 
 All notable changes to `k-io-scatter` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.3.0] - 2026-12-21
+
+### Added
+- Added `total_len`, `remaining_len`, `advance`, `writev_partial`, and `readv_partial` for cursor-based partial scatter/gather I/O.
+
 ## [0.2.2] - 2026-12-21
 
 ### Performance & Verification
