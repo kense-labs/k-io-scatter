@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `0f40e9817113fe5085d685de40c3a32c090bf267`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `c59f9bcf54e9aa0dd2a1af5686d3745267c6c36e`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为对互不重叠的字节切片做分散读取和聚集写入。先核对全部容量，不分配合并缓冲。sendv 对借用的套接字按实际写入量推进游标，要求片段列表稳定，不保证底层单次系统调用或传输原子性。
-- [独立判据及枚举](model.k) 生成 384 个观察值，期望为真的有 192 个，为假的有 192 个。
+- [独立判据及枚举](model.k) 生成 392 个观察值，期望为真的有 200 个，为假的有 192 个。
 - 输入边界为两段长度各 0–3，中间为空片，目标容量 0–7，起点 0–2。线性拼接独立核对游标、写入量和全部哨兵。端到端遍历七字节的全部切分，另验 readv 短读与回环套接字。
-- 契约文件 SHA-256 为 `a336cf74b8389d30764e58be79ec72d9c44c56e9b07077cb777e5777611e9da5`。
+- 契约文件 SHA-256 为 `254bb3af1d122fe630dfffed6e1acdbb6175e28d9711b39412a5a78996442cda`。
 
 ## 结果
 
 ```text
-states: 767 generated, 384 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=383 Evaluate=383
+states: 783 generated, 392 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=391 Evaluate=391
 VERDICT: PASS
-states: 769 generated, 385 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=384 Evaluate=384
+states: 785 generated, 393 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=392 Evaluate=392
 VERDICT: PASS
 ```
 
